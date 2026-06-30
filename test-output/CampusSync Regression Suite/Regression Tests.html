@@ -1,0 +1,124 @@
+<html>
+<head>
+<title>TestNG:  Regression Tests</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Regression Tests</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>9/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Tue Jun 30 02:38:26 IST 2026</td>
+</tr>
+<tr><td>Total time:</td><td>263 seconds (263789 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td>Regression </td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.cognizant.testscripts.UserRegistrationTest.verifyTC004_And_TC005_RegistrationWorkflow()'><b>verifyTC004_And_TC005_RegistrationWorkflow</b><br>Test class: com.cognizant.testscripts.UserRegistrationTest</td>
+<td></td>
+<td>15</td>
+<td>com.cognizant.testscripts.UserRegistrationTest@5876a9af</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.DashboardTest.smoke_dashboardRedirectsToLoginWhenUserIsNotLoggedIn()'><b>smoke_dashboardRedirectsToLoginWhenUserIsNotLoggedIn</b><br>Test class: com.cognizant.testscripts.DashboardTest</td>
+<td></td>
+<td>1</td>
+<td>com.cognizant.testscripts.DashboardTest@5c33f1a9</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails.TC017_Create_Listing_With_Mandatory_Details()'><b>TC017_Create_Listing_With_Mandatory_Details</b><br>Test class: com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails<br>Parameters: TC017_ALT, Lake View PG, Near SIPCOT, Chennai, Sholinganallur, Triple (3 beds), 2 of 3, Co-Living PG (anyone), 9500, 4, 5, Food is good., Service is prompt.</td>
+<td></td>
+<td>23</td>
+<td>com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails@1623b78d</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TC019_CandidateListingCreation.TC019_Candidate_Listing_Creation()'><b>TC019_Candidate_Listing_Creation</b><br>Test class: com.cognizant.testscripts.TC019_CandidateListingCreation</td>
+<td></td>
+<td>29</td>
+<td>com.cognizant.testscripts.TC019_CandidateListingCreation@747ddf94</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TS014WishlistTest.TC027_Wishlist_Detail_View()'><b>TC027_Wishlist_Detail_View</b><br>Test class: com.cognizant.testscripts.TS014WishlistTest</td>
+<td></td>
+<td>3</td>
+<td>com.cognizant.testscripts.TS014WishlistTest@1bd4fdd</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TS004CompanyDirectoryTest.TC006_Add_Company_Directory_ID()'><b>TC006_Add_Company_Directory_ID</b><br>Test class: com.cognizant.testscripts.TS004CompanyDirectoryTest</td>
+<td></td>
+<td>3</td>
+<td>com.cognizant.testscripts.TS004CompanyDirectoryTest@55183b20</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TCForumAndUser.TC_F06_Verify_Posting_And_Answering_After_Forum_Filter_Feature()'><b>TC_F06_Verify_Posting_And_Answering_After_Forum_Filter_Feature</b><br>Test class: com.cognizant.testscripts.TCForumAndUser</td>
+<td></td>
+<td>28</td>
+<td>com.cognizant.testscripts.TCForumAndUser@35e2d654</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails.TC017_Create_Listing_With_Mandatory_Details()'><b>TC017_Create_Listing_With_Mandatory_Details</b><br>Test class: com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails<br>Parameters: TC018, Test PG No Photo, Near Navalur, Chennai, Siruseri, Double (2 beds), 1 of 2, Co-Living PG (anyone), 8000, 5, 5, Very good., Very good.</td>
+<td></td>
+<td>23</td>
+<td>com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails@1623b78d</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails.TC017_Create_Listing_With_Mandatory_Details()'><b>TC017_Create_Listing_With_Mandatory_Details</b><br>Test class: com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails<br>Parameters: TC017, Test PG, Near Navalur, Chennai, Siruseri, Double (2 beds), 1 of 2, Co-Living PG (anyone), 8000, 5, 5, Very good., Very good.</td>
+<td></td>
+<td>48</td>
+<td>com.cognizant.testscripts.TC017_CreateListingWithMandatoryDetails@1623b78d</td></tr>
+</table><p>
+</body>
+</html>

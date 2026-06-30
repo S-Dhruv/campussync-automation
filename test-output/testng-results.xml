@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-06-30T02:45:19 IST" name="Default suite" finished-at="2026-06-30T02:45:29 IST" duration-ms="9393">
+    <groups>
+      <group name="Smoke">
+        <method signature="UserLoginTest.verifyTC002_And_TC003_LoginWorkflow()[pri:0, instance:com.cognizant.testscripts.UserLoginTest@384ad17b]" name="verifyTC002_And_TC003_LoginWorkflow" class="com.cognizant.testscripts.UserLoginTest"/>
+      </group> <!-- Smoke -->
+    </groups>
+    <test started-at="2026-06-30T02:45:19 IST" name="Default test" finished-at="2026-06-30T02:45:29 IST" duration-ms="9393">
+      <class name="com.cognizant.testscripts.UserLoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.cognizant.testscripts.UserLoginTest@384ad17b]" started-at="2026-06-30T02:45:19 IST" name="setUp" finished-at="2026-06-30T02:45:24 IST" duration-ms="4475" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyTC002_And_TC003_LoginWorkflow()[pri:0, instance:com.cognizant.testscripts.UserLoginTest@384ad17b]" started-at="2026-06-30T02:45:24 IST" name="verifyTC002_And_TC003_LoginWorkflow" finished-at="2026-06-30T02:45:26 IST" duration-ms="2123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTC002_And_TC003_LoginWorkflow -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.cognizant.testscripts.UserLoginTest@384ad17b]" started-at="2026-06-30T02:45:26 IST" name="tearDown" finished-at="2026-06-30T02:45:29 IST" duration-ms="2737" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.cognizant.testscripts.UserLoginTest -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
