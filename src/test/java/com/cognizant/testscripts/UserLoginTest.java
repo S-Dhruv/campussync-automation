@@ -17,7 +17,7 @@ import com.cognizant.util.PropertyFileReader;
 public class UserLoginTest extends BaseTest {
 
 	@Test(groups = {"Smoke"})
-	public void verifyTC002_And_TC003_LoginWorkflow() {
+	public void verifyTC002_ValidLoginWorkflow() {
 		driver.get(getBaseUrl() + "/");
 
 		HomePage homePage = new HomePage(driver);
@@ -25,16 +25,6 @@ public class UserLoginTest extends BaseTest {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
 		homePage.clickSignIn();
-//		Assert.assertTrue(wait.until(ExpectedConditions.urlContains("/login")),
-//				"Sign In should route the user to /login");
-//
-//		String excelPath = "src/test/resources/TestData/AuthTestData.xlsx";
-//		String invalidEmail = ExcelUtil.getCellData(excelPath, "LoginData", 1, 0);
-//		String invalidPassword = ExcelUtil.getCellData(excelPath, "LoginData", 1, 1);
-//
-//		loginPage.login(invalidEmail, invalidPassword);
-//		Assert.assertTrue(loginPage.isErrorMessageDisplayed(),
-//				"Invalid credentials should show the login error message");
 		
 		String validEmail = PropertyFileReader.getProperty("validEmail");
 		String validPassword = PropertyFileReader.getProperty("validPassword");
@@ -46,5 +36,26 @@ public class UserLoginTest extends BaseTest {
 		loginPage.login(validEmail, validPassword);
 		Assert.assertTrue(wait.until(ExpectedConditions.urlContains("/dashboard")),
 				"Valid credentials should route the user to /dashboard");
+	}
+
+	@Test(groups = {"Smoke"})
+	public void verifyTC003_InvalidLoginWorkflow() {
+		driver.get(getBaseUrl() + "/");
+
+		HomePage homePage = new HomePage(driver);
+		LoginPage loginPage = new LoginPage(driver);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+		homePage.clickSignIn();
+		Assert.assertTrue(wait.until(ExpectedConditions.urlContains("/login")),
+				"Sign In should route the user to /login");
+
+		String excelPath = "src/test/resources/TestData/AuthTestData.xlsx";
+		String invalidEmail = ExcelUtil.getCellData(excelPath, "LoginData", 1, 0);
+		String invalidPassword = ExcelUtil.getCellData(excelPath, "LoginData", 1, 1);
+
+		loginPage.submitInvalidLogin(invalidEmail, invalidPassword);
+		Assert.assertTrue(loginPage.isErrorMessageDisplayed(),
+				"Invalid email or password");
 	}
 }

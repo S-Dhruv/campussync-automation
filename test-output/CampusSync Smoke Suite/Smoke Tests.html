@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Smoke Tests</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>2/1/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>3/1/0</td>
 </tr><tr>
-<td>Started on:</td><td>Tue Jun 30 02:43:18 IST 2026</td>
+<td>Started on:</td><td>Tue Jun 30 10:51:57 IST 2026</td>
 </tr>
-<tr><td>Total time:</td><td>41 seconds (41827 ms)</td>
+<tr><td>Total time:</td><td>50 seconds (50432 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td>Smoke </td>
 </tr><tr>
@@ -75,17 +75,16 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.cognizant.testscripts.UserLoginTest.verifyTC002_And_TC003_LoginWorkflow()'><b>verifyTC002_And_TC003_LoginWorkflow</b><br>Test class: com.cognizant.testscripts.UserLoginTest</td>
-<td><div><pre>java.lang.AssertionError: Login failed: Invalid email or password.
-	at com.cognizant.elementrepository.LoginPage.waitForSuccessfulLogin(LoginPage.java:76)
-	at com.cognizant.elementrepository.LoginPage.login(LoginPage.java:53)
-	at com.cognizant.testscripts.UserLoginTest.verifyTC002_And_TC003_LoginWorkflow(UserLoginTest.java:35)
+<td title='com.cognizant.testscripts.TS004CompanyDirectoryTest.TC006_Add_Company_Directory_ID()'><b>TC006_Add_Company_Directory_ID</b><br>Test class: com.cognizant.testscripts.TS004CompanyDirectoryTest</td>
+<td><div><pre>java.lang.AssertionError: Employee ID CTS1234 should be added successfully to Company Directory. expected [true] but found [false]
+	at com.cognizant.testscripts.TS004CompanyDirectoryTest.TC006_Add_Company_Directory_ID(TS004CompanyDirectoryTest.java:17)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-... Removed 25 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace629078509", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace629078509'><pre>java.lang.AssertionError: Login failed: Invalid email or password.
-	at com.cognizant.elementrepository.LoginPage.waitForSuccessfulLogin(LoginPage.java:76)
-	at com.cognizant.elementrepository.LoginPage.login(LoginPage.java:53)
-	at com.cognizant.testscripts.UserLoginTest.verifyTC002_And_TC003_LoginWorkflow(UserLoginTest.java:35)
+... Removed 28 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace354071225", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace354071225'><pre>java.lang.AssertionError: Employee ID CTS1234 should be added successfully to Company Directory. expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:99)
+	at org.testng.Assert.failNotEquals(Assert.java:1037)
+	at org.testng.Assert.assertTrue(Assert.java:45)
+	at com.cognizant.testscripts.TS004CompanyDirectoryTest.TC006_Add_Company_Directory_ID(TS004CompanyDirectoryTest.java:17)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
@@ -113,8 +112,8 @@ function toggleAllBoxes() {
 	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 </pre></div></td>
-<td>15</td>
-<td>com.cognizant.testscripts.UserLoginTest@6572421</td></tr>
+<td>23</td>
+<td>com.cognizant.testscripts.TS004CompanyDirectoryTest@2a798d51</td></tr>
 </table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
@@ -124,15 +123,20 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.cognizant.testscripts.VerifyLandingPageTest.verifyTC001_LandingPageUI()'><b>verifyTC001_LandingPageUI</b><br>Test class: com.cognizant.testscripts.VerifyLandingPageTest</td>
+<td title='com.cognizant.testscripts.UserLoginTest.verifyTC002_ValidLoginWorkflow()'><b>verifyTC002_ValidLoginWorkflow</b><br>Test class: com.cognizant.testscripts.UserLoginTest</td>
 <td></td>
 <td>1</td>
-<td>com.cognizant.testscripts.VerifyLandingPageTest@15ff3e9e</td></tr>
+<td>com.cognizant.testscripts.UserLoginTest@6b81ce95</td></tr>
 <tr>
-<td title='com.cognizant.testscripts.TS004CompanyDirectoryTest.TC006_Add_Company_Directory_ID()'><b>TC006_Add_Company_Directory_ID</b><br>Test class: com.cognizant.testscripts.TS004CompanyDirectoryTest</td>
+<td title='com.cognizant.testscripts.VerifyLandingPageTest.verifyTC001_LandingPageUI()'><b>verifyTC001_LandingPageUI</b><br>Test class: com.cognizant.testscripts.VerifyLandingPageTest</td>
+<td></td>
+<td>0</td>
+<td>com.cognizant.testscripts.VerifyLandingPageTest@5fdcaa40</td></tr>
+<tr>
+<td title='com.cognizant.testscripts.UserLoginTest.verifyTC003_InvalidLoginWorkflow()'><b>verifyTC003_InvalidLoginWorkflow</b><br>Test class: com.cognizant.testscripts.UserLoginTest</td>
 <td></td>
 <td>3</td>
-<td>com.cognizant.testscripts.TS004CompanyDirectoryTest@6b81ce95</td></tr>
+<td>com.cognizant.testscripts.UserLoginTest@6b81ce95</td></tr>
 </table><p>
 </body>
 </html>

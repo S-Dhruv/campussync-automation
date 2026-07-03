@@ -16,46 +16,60 @@ public class DashboardPage {
 	private WebDriver driver;
 	private WebDriverWait wait;
 
-	@FindBy(id = "dashboard-greeting")
+	@FindBy(xpath = "//*[@id='dashboard-greeting']")
 	private WebElement dashboardGreeting;
 
-	@FindBy(id = "dashboard-stats")
+	@FindBy(xpath = "//*[@id='dashboard-stats']")
 	private WebElement dashboardStats;
 
-	@FindBy(id = "dashboard-actions")
+	@FindBy(xpath = "//*[@id='dashboard-actions']")
 	private WebElement dashboardActions;
 
-	@FindBy(id = "dashboard-browse-btn")
+	@FindBy(xpath = "//*[@id='dashboard-browse-btn']")
 	private WebElement browseRoomsButton;
 
-	@FindBy(id = "dashboard-create-listing-btn")
+	@FindBy(xpath = "//*[@id='dashboard-create-listing-btn']")
 	private WebElement createListingButton;
 
-	@FindBy(id = "dashboard-my-listings-btn")
+	@FindBy(xpath = "//*[@id='dashboard-my-listings-btn']")
 	private WebElement myListingsButton;
 
-	@FindBy(id = "dashboard-forum-btn")
+	@FindBy(xpath = "//*[@id='dashboard-forum-btn']")
 	private WebElement forumButton;
 
-	@FindBy(id = "nav-theme-toggle-btn")
+	@FindBy(xpath = "//*[@id='nav-theme-toggle-btn']")
 	private WebElement themeToggleButton;
 
-	@FindBy(id = "nav-wishlist-link")
+	@FindBy(xpath = "//*[@id='nav-wishlist-link']")
 	private WebElement wishlistLink;
 
-	@FindBy(id = "nav-avatar")
+	@FindBy(xpath = "//*[@id='nav-create-listing-link']")
+	private WebElement createListingLink;
+
+	@FindBy(xpath = "//*[@id='nav-avatar']")
 	private WebElement profileIcon;
 
-	@FindBy(id = "nav-profile-btn")
+	@FindBy(xpath = "//*[@id='nav-profile-btn']")
 	private WebElement profileButton;
 
-	@FindBy(id = "nav-logout-btn")
+	@FindBy(xpath = "//*[@id='nav-logout-btn']")
 	private WebElement logoutButton;
+
+	@FindBy(xpath = "(//*[starts-with(@id,'browse-card-')])[1]")
+	private WebElement firstBrowseRoomCard;
 
 	public DashboardPage(WebDriver driver) {
 		this.driver = driver;
 		this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		PageFactory.initElements(driver, this);
+	}
+
+	public ListingDetailPage clickOnFirstRoom() {
+		wait.until(ExpectedConditions.urlContains("/browse"));
+		wait.until(ExpectedConditions.visibilityOf(firstBrowseRoomCard));
+		clickElement(firstBrowseRoomCard);
+		wait.until(ExpectedConditions.urlContains("/listing"));
+		return new ListingDetailPage(driver);
 	}
 
 	public void waitForDashboardPage() {
@@ -81,6 +95,17 @@ public class DashboardPage {
 
 	public void clickBrowseRooms() {
 		clickButtonAndWaitForUrl(browseRoomsButton, "/browse");
+	}
+
+	public CreateListing openCreateListingPage() {
+		try {
+			clickButtonAndWaitForUrl(createListingButton, "/create-listing");
+		} catch (Exception e) {
+			clickButtonAndWaitForUrl(createListingLink, "/create-listing");
+		}
+		CreateListing createListing = new CreateListing(driver);
+		createListing.waitUntilLoaded();
+		return createListing;
 	}
 
 	public void clickCreateListing() {
@@ -187,14 +212,19 @@ public class DashboardPage {
 
 	private void clickButtonAndWaitForUrl(WebElement element, String path) {
 		WebElement button = wait.until(ExpectedConditions.elementToBeClickable(element));
-		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", button);
-		button.click();
+		clickElement(button);
 		try {
 			wait.until(ExpectedConditions.urlContains(path));
 		} catch (TimeoutException e) {
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
 			wait.until(ExpectedConditions.urlContains(path));
 		}
+	}
+
+	private void clickElement(WebElement element) {
+		WebElement clickable = wait.until(ExpectedConditions.elementToBeClickable(element));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", clickable);
+		clickable.click();
 	}
 
 	private void waitForThemeToChange(boolean beforeToggle) {

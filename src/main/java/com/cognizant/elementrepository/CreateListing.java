@@ -228,6 +228,27 @@ public class CreateListing {
 		wait.until(ExpectedConditions.elementToBeClickable(publishListingButton));
 		((JavascriptExecutor) driver).executeScript("arguments[0].click();", publishListingButton);
 	}
+
+	public String createDefaultListing() {
+		String uniquePgName = "Smoke Flow PG " + System.currentTimeMillis();
+
+		clearAndType(pgNameTextField, uniquePgName);
+		clearAndType(localityAndLandmarkTextField, "Near Navalur");
+		selectByVisibleText(cityDropdown, "Chennai");
+		selectByVisibleText(officeAreaDropdown, "Siruseri");
+		selectByVisibleText(sharingTypeDropdown, "Double (2 beds)");
+		selectByVisibleText(vacantBedsDropdown, "1 of 2");
+		selectByVisibleText(pgTypeDropdown, "Co-Living PG (anyone)");
+		clearAndType(rentTextField, "8000");
+		selectByIndex(foodRatingDropdown, 4);
+		selectByIndex(serviceRatingDropdown, 4);
+		clearAndType(foodReviewTextArea, "Good food for smoke test.");
+		clearAndType(serviceReviewTextArea, "Good service for smoke test.");
+		publishListing();
+		wait.until(ExpectedConditions.urlContains("/my-listings"));
+
+		return uniquePgName;
+	}
 	
 	public int getPreviewCount() {
 		return driver.findElements(By.cssSelector("#create-preview-grid .preview-tile")).size();

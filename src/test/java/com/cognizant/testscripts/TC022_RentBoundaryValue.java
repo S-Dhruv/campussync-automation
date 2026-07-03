@@ -140,23 +140,27 @@ public class TC022_RentBoundaryValue extends BaseClass {
 					driver.getCurrentUrl().contains("/create-listing"),
 					"Invalid rent " + rent + " should not redirect to My Listings.");
 
+			String normalizedError = actualError == null ? "" : actualError.trim();
+
 			softAssert.assertFalse(
-					actualError == null || actualError.trim().isEmpty(),
+					normalizedError.isEmpty(),
 					"Invalid rent " + rent + " should show an error message.");
 
-			boolean actualIsNotExpected = actualError.toLowerCase().contains("sql")
-					|| actualError.toLowerCase().contains("exception")
-					|| actualError.equalsIgnoreCase("Fill required fields")
-					|| actualError.equalsIgnoreCase("Please fill all required (*) fields.");
+			boolean defectObserved = normalizedError.toLowerCase().contains("sql")
+					|| normalizedError.toLowerCase().contains("exception")
+					|| normalizedError.equalsIgnoreCase("Fill required fields")
+					|| normalizedError.equalsIgnoreCase("Please fill all required (*) fields.");
 
-			if (actualIsNotExpected) {
+			if (defectObserved) {
 				Reporter.log("Known defect observed for rent " + rent
 						+ ". Actual message is not expected/user-friendly. Actual: " + actualError, true);
+				softAssert.fail("DEFECT: Invalid rent " + rent
+						+ " shows a non-user-friendly validation message. Actual: " + actualError);
 			}
 
-			softAssert.assertTrue(
-					actualIsNotExpected || !actualError.trim().isEmpty(),
-					"Invalid rent " + rent + " should show some validation/error message.");
+			softAssert.assertFalse(
+					normalizedError.isEmpty(),
+					"Invalid rent " + rent + " should show a user-friendly validation/error message.");
 		} catch (Exception e) {
 			softAssert.fail("Invalid rent " + rent + " check crashed with: " + e.getMessage());
 		}

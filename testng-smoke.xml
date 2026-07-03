@@ -13,6 +13,7 @@
         <classes>
             <class name="com.cognizant.testscripts.VerifyLandingPageTest"/>
             <class name="com.cognizant.testscripts.UserLoginTest"/>
+            <class name="com.cognizant.testscripts.DashboardTest"/>
             <class name="com.cognizant.testscripts.TS004CompanyDirectoryTest"/>
         </classes>
     </test>

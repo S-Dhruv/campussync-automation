@@ -44,13 +44,21 @@ public class LoginPage {
 	}
 
 	public void login(String email, String password) {
+		enterCredentialsAndSubmit(email, password);
+		waitForSuccessfulLogin();
+	}
+
+	public void submitInvalidLogin(String email, String password) {
+		enterCredentialsAndSubmit(email, password);
+	}
+
+	private void enterCredentialsAndSubmit(String email, String password) {
 		waitForLoginPage();
 		emailTextbox.clear();
 		passwordTextbox.clear();
 		emailTextbox.sendKeys(email);
 		passwordTextbox.sendKeys(password);
 		signInButton.click();
-		waitForSuccessfulLogin();
 	}
 
 	public boolean isErrorMessageDisplayed() {

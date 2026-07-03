@@ -44,6 +44,15 @@ public class WishlistPage extends BasePage {
 		return !driver.findElements(listingCards).isEmpty();
 	}
 
+	public boolean isListingSaved(String listingName) {
+		try {
+			String xpath = "//*[starts-with(@id,'wishlist-card-')][.//*[normalize-space()='" + listingName + "']]";
+			return wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath))).isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
 	public boolean areFirstListingCardComponentsDisplayed() {
 		WebElement card = getFirstListingCard();
 		return hasVisibleChild(card, listingImage)

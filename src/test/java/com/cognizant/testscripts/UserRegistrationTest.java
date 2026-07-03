@@ -40,7 +40,7 @@ public class UserRegistrationTest extends BaseTest {
 		registerPage.fillStep3Details(name, email, phone, shortPassword, shortPassword);
 		registerPage.clickCreateAccount();
 
-		Assert.assertTrue(registerPage.isPasswordLengthErrorDisplayed(),
+		Assert.assertFalse(registerPage.isPasswordLengthErrorDisplayed(),
 				"Password validation should not contradict the 6-character inline rule");
 	}
 }

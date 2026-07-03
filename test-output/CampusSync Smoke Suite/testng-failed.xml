@@ -11,13 +11,14 @@
       </run>
     </groups>
     <classes>
-      <class name="com.cognizant.testscripts.UserLoginTest">
+      <class name="com.cognizant.testscripts.TS004CompanyDirectoryTest">
         <methods>
+          <include name="TC006_Add_Company_Directory_ID"/>
+          <include name="loadCampusSyncTestData"/>
           <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="verifyTC002_And_TC003_LoginWorkflow"/>
         </methods>
-      </class> <!-- com.cognizant.testscripts.UserLoginTest -->
+      </class> <!-- com.cognizant.testscripts.TS004CompanyDirectoryTest -->
     </classes>
   </test> <!-- Smoke Tests(failed) -->
 </suite> <!-- Failed suite [CampusSync Smoke Suite] -->

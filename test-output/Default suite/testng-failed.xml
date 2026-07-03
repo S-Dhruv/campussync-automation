@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.cognizant.testscripts.UserLoginTest">
+      <class name="com.cognizant.testscripts.DashboardTest">
         <methods>
+          <include name="LoginToProfile" invocation-numbers="0 1"/>
           <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="verifyTC002_And_TC003_LoginWorkflow"/>
         </methods>
-      </class> <!-- com.cognizant.testscripts.UserLoginTest -->
+      </class> <!-- com.cognizant.testscripts.DashboardTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
